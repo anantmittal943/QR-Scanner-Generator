@@ -1,5 +1,6 @@
 package com.anantmittal.qrscanner
 
+import android.content.Intent
 import android.os.Bundle
 import android.util.Log
 import android.widget.Toast
@@ -44,7 +45,11 @@ class MainActivity : AppCompatActivity() {
     private fun handleQRCodeResult(result: QRResult) {
         when (result) {
             is QRResult.QRSuccess -> {
-                Toast.makeText(this, "${result.content.rawValue}", Toast.LENGTH_SHORT).show()
+                val intent = Intent(this, qrdata::class.java).apply {
+                    putExtra("qr_result", result.content.rawValue)
+                }
+                startActivity(intent)
+//                Toast.makeText(this, "${result.content.rawValue}", Toast.LENGTH_SHORT).show()
                 Log.d(TAG, "handleQRCodeResult: ${result.content}")
             }
 
